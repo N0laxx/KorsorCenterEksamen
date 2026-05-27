@@ -37,8 +37,6 @@
 
 html { 
     font-size: 16px;
-    scroll-behavior: 
-    smooth; 
 }
 
 body {
@@ -416,3 +414,73 @@ button:focus-visible {
 
 .site-footer a:hover { text-decoration: none; }
 
+/* Text section */
+
+.textSection{
+    margin-left: var(--largeSpacer);
+}
+
+.sectionText p{
+    max-width: 53.125rem;
+}
+
+/*links nav*/
+.linksNav{
+    margin: var(--smallSpacer) 0 var(--largeSpacer) 0;
+    display: flex;
+}
+.linkBtn {
+    background-color: var(--lightBlue);
+    padding: 0.938rem;
+    border-radius: 8px;
+    margin: 0 var(--miniSpacer) 0 0;
+}
+
+/*card til ud af siden*/
+
+.linkCard{
+    background-color: var(--lightGreen);
+    padding: var(--mediumSpacer);
+    max-width: 30rem;
+    height: 18rem;
+    border-radius: 8px;
+    box-shadow: 2px 3px 3px rgba(0, 0, 0, 0.25);
+    margin: var(--miniSpacer);
+}
+
+.linkCard a{
+    text-decoration: none;
+    color: #000000;
+}
+
+
+.linkCard hr{
+    width: 5.62rem;
+    border-radius: 20px;
+    border: 1.5px solid var(--darkGreen);
+    margin-top: var(--tinySpacer);
+}
+
+.linkCard p{
+    padding-top: var(--miniSpacer);
+}
+
+.cardHeader{
+    display: flex;
+}
+
+.cardHeader h3{
+    margin-left: var(--miniSpacer);
+    color: var(--darkGreen);
+}
+
+.cardFooter{
+    display: flex;
+    justify-content: flex-end;
+    margin-top: var(--smallSpacer);
+}
+
+.linkSection{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
