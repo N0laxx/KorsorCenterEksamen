@@ -484,3 +484,22 @@ button:focus-visible {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
 }
+
+/* nyhedCard*/
+.nyhedCard{
+    max-width: 800px;
+    background-color: var(--lightBlue);
+    padding: 20px;
+    border-radius: 8px;
+    margin: var(--smallSpacer);
+}
+
+.nyhedTitel{
+    display: flex;
+    justify-content: space-between;
+}
+
+.nyhedTitel p{
+    line-height: 5px;
+    font-size: smaller;
+}
