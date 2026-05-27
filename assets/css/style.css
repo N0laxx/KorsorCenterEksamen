@@ -436,7 +436,7 @@ button:focus-visible {
     margin: 0 var(--miniSpacer) 0 0;
 }
 
-/*card til ud af siden*/
+/*cards med links*/
 
 .linkCard{
     background-color: var(--lightGreen);
