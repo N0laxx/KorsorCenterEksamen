@@ -62,10 +62,6 @@ body {
 
 html { 
     font-size: 16px;
-    scroll-behavior: 
-    smooth; 
-    margin: 0;
-    padding: 0;
 }
 
 body {
@@ -682,6 +678,134 @@ button:focus-visible {
 }
 
 .site-footer a:hover { text-decoration: none; }
+
+/* Text section */
+
+
+.sectionText p{
+    max-width: 53.125rem;
+}
+
+/*links nav*/
+.linksNav{
+    margin: var(--smallSpacer) 0 var(--largeSpacer) 0;
+    display: flex;
+}
+.navBtn {
+    background-color: var(--lightBlue);
+    padding: 0.938rem;
+    border-radius: 8px;
+    margin: 0 var(--miniSpacer) 0 0;
+    text-decoration: none;
+    color: #000000;
+}
+
+/*cards med links*/
+
+.linkCard{
+    background-color: var(--lightGreen);
+    padding: var(--mediumSpacer);
+    max-width: 30rem;
+    height: 18rem;
+    border-radius: 8px;
+    box-shadow: 2px 3px 3px rgba(0, 0, 0, 0.25);
+    margin: var(--miniSpacer);
+}
+
+.linkCard a{
+    text-decoration: none;
+    color: #000000;
+}
+
+
+.linkCard hr{
+    width: 5.62rem;
+    border-radius: 20px;
+    border: 1.5px solid var(--darkGreen);
+    margin-top: var(--tinySpacer);
+}
+
+.linkCard p{
+    padding-top: var(--miniSpacer);
+}
+
+.cardHeader{
+    display: flex;
+}
+
+.cardHeader h3{
+    margin-left: var(--miniSpacer);
+    color: var(--darkGreen);
+}
+
+.cardFooter{
+    display: flex;
+    justify-content: flex-end;
+    margin-top: var(--smallSpacer);
+}
+
+.linkSection{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+/* nyhedCard*/
+.nyhedCard{
+    max-width: 750px;
+    background-color: var(--lightBlue);
+    padding: 20px;
+    border-radius: 8px;
+    margin: var(--smallSpacer);
+}
+
+.nyhedTitel{
+    display: flex;
+    justify-content: space-between;
+}
+
+.nyhedTitel p{
+    line-height: 5px;
+    font-size: smaller;
+}
+
+/*Personale */
+
+.staffButton{
+    background-color: var(--lightBlue);
+    padding: 0.938rem;
+    border-radius: 8px;
+}
+
+.staffButtons{
+   margin-top: var(--smallSpacer); 
+}
+
+.staff{
+    background-color: var(--lightBlue);
+    padding: var(--mediumSpacer) var(--smallSpacer) 0 var(--mediumSpacer);
+}
+
+.staffArticle{
+    display: flex;
+    max-width: 80.25rem;
+    margin-top: var(--mediumSpacer);
+}
+
+.staffArticle img{
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.staffText{
+    max-width: 45rem ;
+    margin: var(--miniSpacer) var(--smallSpacer);
+}
+
+.occupation{
+    margin: 0  0 var(--miniSpacer) var(--smallSpacer);
+}
+
+@media (max-width: 768px) {
 
 .site-footer .footer-logo img {
     filter: brightness(0) invert(1);
