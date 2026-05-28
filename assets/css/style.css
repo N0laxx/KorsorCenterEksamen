@@ -502,3 +502,44 @@ button:focus-visible {
     line-height: 5px;
     font-size: smaller;
 }
+
+/*Personale */
+
+.staffButton{
+    background-color: var(--lightBlue);
+    padding: 0.938rem;
+    border-radius: 8px;
+}
+
+.staffButtons{
+   margin-top: var(--smallSpacer); 
+}
+
+.staff{
+    background-color: var(--lightBlue);
+    padding: var(--mediumSpacer) var(--smallSpacer) 0 var(--mediumSpacer);
+}
+
+.staffArticle{
+    display: flex;
+    max-width: 80.25rem;
+    margin-top: var(--mediumSpacer);
+}
+
+.staffArticle img{
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.staffText{
+    max-width: 45rem ;
+    margin: var(--miniSpacer) var(--smallSpacer);
+}
+
+.occupation{
+    margin: 0  0 var(--miniSpacer) var(--smallSpacer);
+}
+
+@media (max-width: 768px) {
+
+}
