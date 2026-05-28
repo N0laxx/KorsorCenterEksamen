@@ -23,6 +23,10 @@
     --lightRed: #FAE0DB;
     --darkRed: #970A07;
 
+    /* House roots */
+    --roofBlue:rgb(0, 0, 88);
+    --wallRed:rgb(143, 0, 0);
+
     /* Spacers */
     --tinySpacer: 0.625rem;
     --miniSpacer: 0.938rem;
@@ -416,3 +420,171 @@ button:focus-visible {
 
 .site-footer a:hover { text-decoration: none; }
 
+
+/* Stylingen her sørger for at huset forbliver i midten af siden. */
+.mainStyling {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Stylingen her sørger for at huset ikke bliver for bredt. */
+.houseWrapper {
+    width: 100vw;
+    max-width: 56rem;
+    min-width: 24rem;
+}
+
+/* Stylingen for roof containeren, hele taget får position relative så vi senere kan flytte roofBody, roofRidge (Tagryggen/Den røde bue på toppen) og roofWindow.*/
+.roof {
+    position: relative;
+    width: 100%;
+    height: 10rem;
+}
+
+/* For at lave selve taget går vi ind og sætter position absoloute bare for at vi kan rykke taget i roof-containeren, Vi sætter bottom til 0 da den skal lige sig i bunden af roof-containeren. Vi sætter left, right og height for at fortælle hvor langt den skal gå ud og hvor høj den skal være disse kan ikke være blanke da der så ikek vil blive vist et tag. clip-path:polygon bruges til at forme taget ved at tage punkterne i de 4 hjørner og placerer dem en efter en i et koordiantsystem, så de alle starter i punktet (0 0), her kan man så ændre om de skal flytte sig på x eller y aksen og dermed former man taget.*/
+.roofBody {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 85%;
+    background: var(--roofBlue);
+    clip-path: polygon(0% 100%, 8% 0%, 92% 0%, 100% 100%);
+}
+
+/* Her kommer der styling til den lille tagryg eller det røde punkt med vinduet i med left rykker vi den til vesntre så den starter i midten af containerne den er altså derfor ikke centreret og vi rykker den derfor tilbage med transform translate og beder den rykke tilbage med 50% af sin bredde så den er centreret. Og så bruger vi border-radius til at runde hjørnerne. Til sidst centrerer vi roofWindow inde i midten af roofRidge-containeren.*/
+.roofRidge {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 15%;
+    height: 70%;
+    background: var(--wallRed);
+    border-radius: 50% 50% 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.roofWindow {
+    width: 50%;
+    height: 50%;
+    background: var(--lightBlue);
+    border-radius: 50%;
+}
+
+/* Her kommer koden til væggene*/
+.houseBody {
+    display: flex;
+}
+
+/* Flex bruges her til, at styre størrelsen når der skirves 0 0 1.5rem fortæller vi den med de første to tal flex-grow og flex-shrink at den ikke må vokse eller skrumpe og så er sidste tal tykkelsen på dem */
+.walls {
+    flex: 0 0 3rem;
+    background: var(--wallRed);
+    min-height: 25rem;
+}
+
+/* Dette her er så hvor vi bestemmer størrelsen af mission og værdier, her siger vi at den skal tage den resterende plads og gør dem så til flex og kolonne for at de står ovenpå hinanden. */
+.houseBodyValues {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Her er koden til missionsknappen */
+.mission {
+    background: var(--white);
+    border: 1px solid var(--roofBlue);
+    cursor: pointer;
+    min-height: 5rem;
+    transition: 0.2s ease;
+    font-size: 2rem;
+}
+
+.mission:hover {
+    background: var(--primaryBlue);
+    transform: scale(1.01);
+    color: white;
+}
+
+/* ── Her er kode til værdier── */
+.values {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    list-style: none;
+    flex: 1;
+}
+
+.values li {
+    display: contents;
+}
+
+.value {
+    background: var(--white);
+    border: 1px solid var(--roofBlue);
+    cursor: pointer;
+    min-height: 4.5rem;
+    transition: 0.2s ease;
+    font-size: 1.2rem;
+}
+
+.value:hover {
+    background: var(--primaryBlue);
+    transform: scale(1.01);
+    color: white;
+}
+
+/*Her er kode til fundamentet*/
+.fundament {
+    background: var(--lightBlue);
+    border: 2px solid var(--primaryBlue);
+    padding: 2rem;
+}
+
+@media (max-width: 992px) {
+    .roof {
+        height: 7.5rem;
+    }
+    
+    .wallSide {
+        flex-basis: 2rem;
+        min-height: 18rem;
+    }
+
+    .mission {
+        min-height: 5rem;
+        font-size: 1.2rem;
+    }
+
+    .value {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .roof {
+        height: 5rem;
+    }
+
+    .wallSide {
+        flex-basis: 1.5rem;
+        min-height: 14rem;
+    }
+
+    .mission {
+        min-height: 4rem;
+        font-size: 1rem;
+    }
+
+    .value {
+        font-size: 0.8rem;
+    }
+
+    .fundament {
+        padding: 1.5rem;
+    }
+}
