@@ -1,20 +1,13 @@
-﻿
-* {
+﻿*, *::before, *::after {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
     margin: 0;
-}
-
-
-*/
-
-*, *::before, *::after 
-    { 
-    box-sizing: border-box; 
-    margin: 0; 
-    padding: 0; 
+    font-family: "Open Sans", sans-serif;
+    line-height: 1.5;
 }
 
 :root {
@@ -32,13 +25,6 @@ body {
     --roofBlue:rgb(0, 0, 88);
     --wallRed:rgb(143, 0, 0);
 
-    /* Layout farver */
-    --baggrund: #f5f5f5;
-    --surface: #ffffff;
-    --text: #333333;
-    --text-lys: #ffffff;
-    --border: #d8d8d8;
-
     /* Spacers */
     --tinySpacer: 0.625rem;
     --miniSpacer: 0.938rem;
@@ -47,65 +33,185 @@ body {
     --largeSpacer: 6.25rem;
     --hugeSpacer: 9.375rem;
 
-    /* Typography */
-    --fs-sm: 0.875rem;
-    --fs-base: 1rem;
-    --fs-md: 1.125rem;
-    --fs-lg: 1.5rem;
-    --fs-xl: 2rem;
-    --fs-xxl: 3rem;
-    --fw-semibold: 600;
-    --fw-bold: 700;
-    --radius: 0.75rem;
+    /* Border radius */
+    --smallBorderRadius: 8px;
+    --largeBorderRadius: 20px;
 
-    /* Icon colors (bruges med mask pÃ¥ forsiden) */
-    --filter-icon-blue: var(--iconBlue);
-    --filter-icon-green: var(--darkGreen);
-    --filter-icon-red: var(--darkRed);
+    /* Box shadow */
+    --shadowStandard: 3px 3px 4px rgba(0, 0, 0, 0.2);
+    --shadowHover: 4px 4px 4px rgba(0, 0, 0, 0.25);
 }
 
-html { 
-    font-size: 16px;
+/* Genrel styling */
+main{
+    padding-inline: 100px;
 }
 
-body {
-    font-family: "Open Sans", sans-serif;
-    background: var(--baggrund);
-    color: var(--text);
-    line-height: 1.5;
-    margin: 0;
-    padding: 0;
+h1 {
+    font-size: 3rem;
 }
 
-
-
-
-
-
-/* Spatial navigation 
-
-a:focus-visible,
-button:focus-visible {
-    outline: 0.125rem solid var(--iconBlue);
-    outline-offset: 0.125rem;
+h2 {
+    font-size: 2.25rem;
 }
 
-.skip {
+h3 {
+    font-size: 2rem;
+}
+
+h4 {
+    font-size: 1.5rem;
+}
+
+p {
+    font-size: 1rem;
+}
+
+/*  */
+/* Navigationsbar */
+/*  */
+nav {
+    position: relative;
+    height: 100px;
+    padding: 0 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--shadowStandard);
+}
+
+nav img {
+    height: 70px;
+}
+
+.navLinkContainer {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    list-style: none;
+    z-index: 1000;
+}
+
+.navLinkContainer a {
+    position: relative;
+    padding: 0.9rem 1rem;
+    text-decoration: none;
+    color: black;
+    border-radius: var(--largeBorderRadius);
+    font-size: 1.2rem;
+    transition: 0.2s ease;
+}
+
+.navLinkContainer a:hover {
+    background: var(--primaryBlue);
+    color: white;
+}
+.navLinkContainer a:focus-within {
+    background: var(--primaryBlue);
+    color: white;
+}
+
+/* Her er koden til active stadiet, altså blå med streg under */
+.navLinkContainer a.active {
+    color: var(--primaryBlue);
+    font-weight: bold;
+}
+
+/* For at kunne sætte aktiv-stadiet på linket bruger vi pseudo-elementet ::after. For at kunne vise selve stregen skal vi bruge content: ";, position absoloute ligger sig til a linket den hører til. For at den får den rette bredde, bruges Width: calc(100% - 2rem), som gør stregen ligeså bred som hele containeren og derefter trækker plads fra både højre og venstre.*/
+.navLinkContainer a.active::after {
+    content: "";
     position: absolute;
-    left: -999rem;
-    z-index: 100;
-    padding: var(--miniSpacer);
-    background: var(--text);
-    color: var(--text-lys);
+    left: 1rem;
+    bottom: 0.2rem;
+    width: calc(100% - 2rem);
+    height: 4px;
+    background: var(--primaryBlue);
+    border-radius: 50px;
 }
 
-.skip:focus { left: var(--miniSpacer); top: var(--miniSpacer); }
+/* Dropdown indhold*/
+.dropdownContent {
+    position: absolute;
+    top: 100%;
+    left: 0px;
+    background: var(--primaryBlue);
+    padding: 1rem;
+    border-radius: 0 0 var(--largeBorderRadius) 0;
+    box-shadow: var(--shadowStandard);
+    display: flex;
+    gap: 1rem;
+    list-style: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.2s ease;
+    z-index: 999;
+}
 
+.dropdown:focus-within .dropdownContent {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
 
+/* Dropdown ikon og tekst */
+.dropdownContent a {
+    display: flex;
+    gap: 1rem;
+    padding: 1.5rem;
+    text-decoration: none;
+    color: white;
+    border-radius: var(--largeBorderRadius);
+    transition: 0.2s ease;
+}
 
+.dropdownContent a:hover {
+    background: var(--lightBlue);
+    color: #000000;
+}
 
+.dropdownIcon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
 
+.dropdownTextContent p, h5 {
+    font-size: 1rem;
+    line-height: 1.5;   
+}
 
+.dropdownContent a.active {
+    background: var(--lightBlue);
+    color: black;
+    font-weight: bold;
+}
+
+.dropdownContent a.active::after {
+    display: none;
+}
+
+.navLinkContainer a.active:hover,
+.navLinkContainer a.active:focus-within {
+    background: var(--primaryBlue);
+    color: white;
+}
+
+.navLinkContainer a.active:hover::after, .navLinkContainer a.active:focus-within::after {
+    background: white;
+}
+
+.burgerButton {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--primaryBlue);
+    font-size: 2rem;
+    transition: 0.2s ease;
+}
+
+.burgerButton:hover {
+    color: black;
+}
 
 /* Layout */
 .container {
@@ -120,16 +226,6 @@ button:focus-visible {
     background: var(--surface);
 }
 
-.section > .container > h2 {
-    margin-bottom: var(--smallSpacer);
-    font-size: var(--fs-xl);
-    font-weight: var(--fw-bold);
-    color: var(--primaryBlue);
-}
-
-.section > .container > h2.heading-green {
-    color: var(--darkGreen);
-}
 
 .grid-2-1 {
     display: grid;
@@ -146,45 +242,6 @@ button:focus-visible {
 
 .forside-cards-2 { grid-template-columns: repeat(2, 1fr); }
 
-.page-text { display: flex; flex-direction: column; gap: 0.75rem; }
-
-.page-text ul { padding-left: 1.25rem; }
-
-
-
-
-/* Sprog 
-.lang-bar {
-    padding-block: var(--tinySpacer);
-    background: var(--surface);
-}
-
-.lang-bar .container {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: var(--miniSpacer);
-}
-
-.lang-switch {
-    display: inline-flex;
-    padding: 0.125rem;
-    background: var(--baggrund);
-    border-radius: 999px;
-}
-
-.lang-btn {
-    padding: 0.375rem 0.875rem;
-    border: none;
-    border-radius: 999px;
-    background: transparent;
-    font-size: var(--fs-sm);
-    font-weight: var(--fw-semibold);
-    cursor: pointer;
-}
-
-.lang-btn.active { background: var(--text); color: var(--text-lys); }
-*/
 
 
 .header {
@@ -202,28 +259,6 @@ button:focus-visible {
 
 .header img { height: 2.5rem; }
 
-.nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--smallSpacer);
-    list-style: none;
-}
-
-.nav a {
-    color: var(--primaryBlue);
-    font-weight: var(--fw-semibold);
-    text-decoration: none;
-}
-
-.nav a:hover,
-.nav a[aria-current="page"] {
-    text-decoration: underline;
-    text-underline-offset: 0.2rem;
-}
-
-.nav a[aria-current="page"] {
-    color: var(--primaryBlue);
-}
 
 /* Panel (hero-info + akut sidebar) */
 .box {
@@ -239,20 +274,6 @@ button:focus-visible {
     border-radius: var(--radius);
 }
 
-.box h2 + h2 {
-    margin-top: var(--smallSpacer);
-    padding-top: var(--smallSpacer);
-    border-top: 0.125rem solid var(--iconBlue);
-}
-
-.box h2 {
-    margin-bottom: var(--miniSpacer);
-    font-size: var(--fs-lg);
-    font-weight: var(--fw-bold);
-    color: var(--primaryBlue);
-}
-
-.box-inner h2 { font-size: var(--fs-base); }
 
 .info-list,
 .footer-info-liste {
@@ -363,20 +384,6 @@ button:focus-visible {
     box-shadow: var(--shadow);
 }
 
-.hero-text h1 { color: var(--primaryBlue); }
-
-.hero-text p {
-    color: var(--text);
-    font-size: var(--fs-base);
-}
-
-.hero h1 {
-    font-size: var(--fs-xxl);
-    font-weight: var(--fw-bold);
-    line-height: 1.15;
-}
-
-.hero p { font-size: var(--fs-md); }
 
 
 
@@ -400,12 +407,6 @@ button:focus-visible {
     gap: var(--smallSpacer);
 }
 
-.overskrift h1,
-.overskrift h2 {
-    font-size: var(--fs-xxl);
-    font-weight: var(--fw-bold);
-    color: var(--primaryBlue);
-}
 
 .headline-tools { display: flex; flex-wrap: wrap; gap: var(--miniSpacer); }
 
@@ -544,8 +545,6 @@ button:focus-visible {
     border-color: var(--iconGreen);
 }
 
-.card-green h3 { color: var(--darkGreen); }
-
 .card-green .card-link a { color: var(--darkGreen); }
 
 .card-blue,
@@ -555,24 +554,15 @@ button:focus-visible {
     border-color: var(--iconBlue);
 }
 
-.card-blue h3,
-.card-split h3 { color: var(--primaryBlue); }
 
 .card-blue .card-link a,
 .card-split .card-link a { color: var(--iconBlue); }
-
-.card-red h3 { color: var(--darkRed); }
 
 .card-red .card-link a { color: var(--darkRed); }
 
 .card-content { display: flex; flex-direction: column; gap: 0.75rem; }
 
 .card-icon { width: 2.5rem; height: 2.5rem; object-fit: contain; }
-
-.card-green h3,
-.card-blue h3,
-.card-red h3,
-.card-split h3 { font-size: var(--fs-lg); font-weight: var(--fw-bold); }
 
 .card-green .note,
 .card-blue .note,
@@ -652,13 +642,6 @@ button:focus-visible {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: var(--mediumSpacer);
-}
-
-.site-footer h2 {
-    margin-bottom: var(--miniSpacer);
-    font-size: var(--fs-base);
-    font-weight: var(--fw-bold);
-    color: var(--text-lys);
 }
 
 .site-footer address {
@@ -809,7 +792,68 @@ button:focus-visible {
     padding: 2rem;
 }
 
+
 @media (max-width: 992px) {
+    /* Navigation */
+    nav {
+        padding: 0 2rem;
+    }
+    
+    .burgerButton {
+        display: block;
+        z-index: 1000;
+    }
+    
+    .navLinkContainer {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        gap: 0;
+        padding: 0.5rem 0.5rem;
+        box-shadow: var(--shadowStandard);
+        visibility: hidden;
+        transition: 0.2s ease;
+    }
+    
+    .navLinkContainer.activeMenu {
+        visibility: visible;
+    }
+    
+    .navLinkContainer li {
+        width: 100%;
+    }
+    
+    .navLinkContainer a {
+        width: 100%;
+        display: block;
+    }
+
+    .dropdownContent {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        display: none;
+        flex-direction: column;
+        background: transparent;
+        box-shadow: none;
+        padding: 0 0 0 1rem;
+        margin-bottom: 1rem;
+    }
+    
+    .dropdown:hover .dropdownContent, .dropdown:focus-within .dropdownContent {
+        display: flex;
+    }
+    
+    .dropdownContent a {
+        background: var(--lightBlue);
+        color: black;
+        margin-top: 0.5rem;
+    }
+
     .roof {
         height: 7.5rem;
     }
@@ -851,7 +895,7 @@ button:focus-visible {
     .fundament {
         padding: 1.5rem;
     }
-=======
+
 /* Text section */
 
 
@@ -872,7 +916,7 @@ button:focus-visible {
     text-decoration: none;
     color: #000000;
 }
-
+}
 /*cards med links*/
 
 .linkCard{
@@ -982,4 +1026,5 @@ button:focus-visible {
 
 .site-footer .footer-logo img {
     filter: brightness(0) invert(1);
+}
 }
