@@ -1,4 +1,4 @@
-<<<<<<< Updated upstream
+﻿
 * {
     box-sizing: border-box;
 }
@@ -6,8 +6,8 @@
 body {
     margin: 0;
 }
-=======
-﻿
+
+
 */
 
 *, *::before, *::after 
@@ -430,6 +430,10 @@ button:focus-visible {
 
 .btn-contact {
     display: inline-flex;
+    text-decoration: underline;
+    hover {
+        text-decoration: none;
+    }
 }
 
 .OBS-box {
@@ -682,4 +686,3 @@ button:focus-visible {
 .site-footer .footer-logo img {
     filter: brightness(0) invert(1);
 }
->>>>>>> Stashed changes
