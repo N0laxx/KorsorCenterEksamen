@@ -416,9 +416,6 @@ button:focus-visible {
 
 /* Text section */
 
-.textSection{
-    margin-left: var(--largeSpacer);
-}
 
 .sectionText p{
     max-width: 53.125rem;
@@ -487,7 +484,7 @@ button:focus-visible {
 
 /* nyhedCard*/
 .nyhedCard{
-    max-width: 800px;
+    max-width: 750px;
     background-color: var(--lightBlue);
     padding: 20px;
     border-radius: 8px;
