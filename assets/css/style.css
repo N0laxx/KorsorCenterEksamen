@@ -431,6 +431,8 @@ button:focus-visible {
     padding: 0.938rem;
     border-radius: 8px;
     margin: 0 var(--miniSpacer) 0 0;
+    text-decoration: none;
+    color: #000000;
 }
 
 /*cards med links*/
