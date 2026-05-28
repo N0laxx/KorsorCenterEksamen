@@ -426,7 +426,7 @@ button:focus-visible {
     margin: var(--smallSpacer) 0 var(--largeSpacer) 0;
     display: flex;
 }
-.linkBtn {
+.navBtn {
     background-color: var(--lightBlue);
     padding: 0.938rem;
     border-radius: 8px;
