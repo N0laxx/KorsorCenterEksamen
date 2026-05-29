@@ -213,7 +213,7 @@ nav img {
     color: black;
 }
 
-.sectionText p{
+.sectionText p, .sectionText li{
     max-width: 40rem;
     margin-bottom: var(--miniSpacer);
     margin-left: var(--smallSpacer);
@@ -515,9 +515,11 @@ nav img {
     width: 30rem;
 }
 
-.sectionTextWidthPhoto p{
+.TextWidthPhoto p{
     width: 60ch;
+    margin-top: var(--smallSpacer);
 }
+
 
 /*hele sectioner*/
 .contentSectionWidthCard{
