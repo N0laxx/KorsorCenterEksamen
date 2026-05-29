@@ -527,6 +527,7 @@ nav img {
     justify-items: end;
 }
 
+
 @media (max-width: 992px) {
     /* Navigation */
     nav {
@@ -664,6 +665,12 @@ nav img {
     margin: 0 var(--miniSpacer) 0 0;
     text-decoration: none;
     color: #000000;
+
+/*desktop version*/
+.desktop{
+    display: none;
+}
+
 }
 
 
