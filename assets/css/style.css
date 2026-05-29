@@ -214,7 +214,9 @@ nav img {
 }
 
 .sectionText p{
-    max-width: 53.125rem;
+    max-width: 40rem;
+    margin-bottom: var(--miniSpacer);
+    margin-left: var(--smallSpacer);
 }
 
 /*links nav*/
@@ -280,6 +282,48 @@ nav img {
     grid-template-columns: 1fr 1fr 1fr;
 }
 
+/*cards på siden*/
+.onSiteCardBody{
+    background-color: var(--lightBlue);
+    width: 27rem;
+    height: 20rem;
+    border-radius: 8px;
+    box-shadow: 2px 3px 3px rgba(0, 0, 0, 0.25);
+    margin: var(--miniSpacer);
+}
+
+.onSiteCardBody a{
+    text-decoration: none;
+    color: #000000;
+}
+
+.onSiteCardHeader h3, .onSiteCardHeader i{
+    color: var(--primaryBlue);
+}
+
+.onSiteCardHeader h3,.onSiteCardHeader i,.onSiteCardBody p{
+    margin: 0 var(--smallSpacer);
+}
+
+.onSiteCardHeader i{
+    margin-top: var(--smallSpacer);
+    font-size: 35px;
+}
+
+.onSiteCardFooter{
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    margin-right: var(--miniSpacer);
+}
+
+.onSiteCardFooter p{
+    font-size: small;
+    color: var(--iconBlue);
+    margin-top: var(--mediumSpacer);
+}
+
+
 /* nyhedCard*/
 .nyhedCard{
     max-width: 750px;
@@ -287,6 +331,7 @@ nav img {
     padding: 20px;
     border-radius: 8px;
     margin: var(--smallSpacer);
+    padding: var(--mediumSpacer);
 }
 
 .nyhedTitel{
@@ -460,6 +505,27 @@ nav img {
     padding: 2rem;
 }
 
+/*section med et billede*/
+.sectionTextWidthPhoto{
+    display: flex;
+    justify-content: space-between;
+}
+
+.sectionTextWidthPhoto img{
+    width: 30rem;
+}
+
+.sectionTextWidthPhoto p{
+    width: 60ch;
+}
+
+/*hele sectioner*/
+.contentSectionWidthCard{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: var(--mediumSpacer);
+    justify-items: end;
+}
 
 @media (max-width: 992px) {
     /* Navigation */
@@ -539,6 +605,22 @@ nav img {
     .value {
         font-size: 1.2rem;
     }
+
+    /*section med et billede*/
+    .sectionTextWidthPhoto{
+       width: 30rem;
+       flex-direction: column;
+    }
+
+    .sectionTextWidthPhoto img{
+        width: 25rem;
+        margin-bottom: var(--smallSpacer);
+    }
+
+    .sectionTextWidthPhoto p{
+        margin-bottom: var(--miniSpacer);
+    }
+
 }
 
 @media (max-width: 768px) {
@@ -566,7 +648,6 @@ nav img {
 
 /* Text section */
 
-
 .sectionText p{
     max-width: 53.125rem;
 }
@@ -584,6 +665,8 @@ nav img {
     text-decoration: none;
     color: #000000;
 }
+
+
 }
 /*cards med links*/
 
@@ -689,7 +772,10 @@ nav img {
 .occupation{
     margin: 0  0 var(--miniSpacer) var(--smallSpacer);
 }
-
+/*text section */
+.sectionTextWidthPhoto p{
+    width: 50ch;
+}
 @media (max-width: 768px) {
 
 .site-footer .footer-logo img {
