@@ -1,4 +1,5 @@
-﻿*, *::before, *::after {
+﻿@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+*, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -67,6 +68,10 @@ p {
     font-size: 1rem;
 }
 
+.pFat {
+    font-weight: 600;
+}
+
 /*  */
 /* Navigationsbar */
 /*  */
@@ -99,7 +104,7 @@ nav img {
     color: black;
     border-radius: var(--largeBorderRadius);
     font-size: 1.2rem;
-    transition: 0.2s ease;
+    transition: 0.4s ease;
 }
 
 .navLinkContainer a:hover {
@@ -143,7 +148,7 @@ nav img {
     list-style: none;
     opacity: 0;
     visibility: hidden;
-    transition: 0.2s ease;
+    transition: 0.4s ease;
     z-index: 999;
 }
 
@@ -161,7 +166,7 @@ nav img {
     text-decoration: none;
     color: white;
     border-radius: var(--largeBorderRadius);
-    transition: 0.2s ease;
+    transition: 0.4s ease;
 }
 
 .dropdownContent a:hover {
@@ -206,7 +211,7 @@ nav img {
     cursor: pointer;
     color: var(--primaryBlue);
     font-size: 2rem;
-    transition: 0.2s ease;
+    transition: 0.4s ease;
 }
 
 .burgerButton:hover {
@@ -416,7 +421,7 @@ nav img {
     border: 1px solid var(--roofBlue);
     cursor: pointer;
     min-height: 5rem;
-    transition: 0.2s ease;
+    transition: 0.4s ease;
     font-size: 2rem;
 }
 
@@ -443,7 +448,7 @@ nav img {
     border: 1px solid var(--roofBlue);
     cursor: pointer;
     min-height: 4.5rem;
-    transition: 0.2s ease;
+    transition: 0.4s ease;
     font-size: 1.2rem;
 }
 
@@ -483,7 +488,7 @@ nav img {
         padding: 0.5rem 0.5rem;
         box-shadow: var(--shadowStandard);
         visibility: hidden;
-        transition: 0.2s ease;
+        transition: 0.4s ease;
     }
     
     .navLinkContainer.activeMenu {
@@ -563,7 +568,7 @@ nav img {
     .fundament {
         padding: 1.5rem;
     }
-
+}
 /* Text section */
 
 
@@ -583,7 +588,6 @@ nav img {
     margin: 0 var(--miniSpacer) 0 0;
     text-decoration: none;
     color: #000000;
-}
 }
 /*cards med links*/
 
@@ -690,9 +694,81 @@ nav img {
     margin: 0  0 var(--miniSpacer) var(--smallSpacer);
 }
 
-@media (max-width: 768px) {
-
-.site-footer .footer-logo img {
-    filter: brightness(0) invert(1);
+.landingPageHero {
+    background-image: url("../img/headerImg.jpg");
+    background-size: cover;
+    background-position: center 70%;
+    min-height: 90vh;
+    position: relative;
 }
+
+.landingPageHeroContent {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    align-items: center;
+    padding: 50px 100px;
+    gap: 20px;
+}
+
+.welcome {
+    background: white;
+    padding: 40px;
+    border-radius: var(--largeBorderRadius);
+}
+
+.welcome {
+    grid-column: 1 / 7;
+}
+
+.genrelInfoCard {
+    background: var(--lightBlue);
+    padding: 50px;
+    border-radius: var(--largeBorderRadius) var(--largeBorderRadius) 0 0;
+}
+
+.genrelInfoCard {
+    grid-column: 8 / 13;
+}
+
+.genrelInfoCardContent {
+    border: 2px solid var(--primaryBlue);
+    padding: 50px;
+    border-radius: var(--largeBorderRadius) var(--largeBorderRadius) 0 0;
+}
+
+.dayAndTimeContainer {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+}
+
+.genrelInfoCardContent a {
+    display: block;
+    text-align: right;
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--primaryBlue);
+    margin-bottom: 50px;
+}
+
+.genrelInfoCardContent a:hover {
+    text-decoration: underline;
+}
+
+.genrelInfoCard button {
+    font-size: 1.5rem;
+    width: 100%;
+    padding: 15px;
+    border-radius: var(--largeBorderRadius);
+    border: 1px solid var(--primaryBlue);
+    background: none;
+    color: var(--primaryBlue);
+    cursor: pointer;
+    margin-top: 30px;
+    transition: 0.4s ease;
+}
+
+.genrelInfoCard button:hover {
+    background: var(--primaryBlue);
+    color: white;
 }
