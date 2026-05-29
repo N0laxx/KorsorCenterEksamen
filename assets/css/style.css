@@ -527,8 +527,18 @@ nav img {
     justify-items: end;
 }
 
+.mobil{
+    display: none;
+}
+
 
 @media (max-width: 992px) {
+    .desktop{
+        display:none
+    }
+    .mobil{
+        display: block;
+    }
     /* Navigation */
     nav {
         padding: 0 2rem;
@@ -620,6 +630,12 @@ nav img {
 
     .sectionTextWidthPhoto p{
         margin-bottom: var(--miniSpacer);
+    }
+
+    /*section med card */
+
+    .contentSectionWidthCard{
+        grid-template-columns: 1fr;
     }
 
 }
