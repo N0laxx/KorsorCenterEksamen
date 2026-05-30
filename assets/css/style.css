@@ -279,12 +279,6 @@ nav img {
     color: var(--darkGreen);
 }
 
-.cardFooter{
-    display: flex;
-    justify-content: flex-end;
-    margin-top: var(--smallSpacer);
-}
-
 .linkSection{
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
@@ -549,14 +543,15 @@ nav img {
 .onPageNav{
     float: right;
     position: sticky;
-    top: var(--largeSpacer);
     background-color: var(--lightBlue);
     padding: var(--miniSpacer);
     border-radius: 8px 0 0 8px;
+    width: 20rem;
 }
 
 .onPageNav li{
     list-style: none;
+    margin-top: 0.5rem;
 }
 
 .onPageNav a{
@@ -567,6 +562,14 @@ nav img {
 
 .onPageNav a:hover{
     color: var(--iconBlue);
+}
+
+.priceOverview{
+    top: var(--mediumSpacer);
+}
+
+.privacyOverview{
+    top: var(--largeSpacer);
 }
 
 
@@ -770,8 +773,14 @@ nav img {
 .cardFooter{
     display: flex;
     justify-content: flex-end;
-    margin-top: var(--smallSpacer);
 }
+
+.cardFooter p{
+    padding-top: 0;
+    padding-right: 0.8rem;
+    align-items: center;
+}
+
 
 .linkSection{
     display: grid;
