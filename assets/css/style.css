@@ -213,11 +213,19 @@ nav img {
     color: black;
 }
 
-.sectionText p, .sectionText li{
+/*Tekster */
+
+.sectionText p, .sectionText li, .sectionText h3{
     max-width: 40rem;
     margin-bottom: var(--miniSpacer);
     margin-left: var(--smallSpacer);
 }
+
+.sectionTitel{
+    max-width: 40rem;
+}
+
+
 
 /*links nav*/
 .linksNav{
@@ -282,7 +290,7 @@ nav img {
     grid-template-columns: 1fr 1fr 1fr;
 }
 
-/*cards på siden*/
+/*cards til på siden*/
 .onSiteCardBody{
     background-color: var(--lightBlue);
     width: 27rem;
@@ -513,6 +521,9 @@ nav img {
 
 .sectionTextWidthPhoto img{
     width: 30rem;
+    max-height: 40rem;
+    object-fit: cover;
+    border-radius: 8px;
 }
 
 .TextWidthPhoto p{
@@ -531,6 +542,31 @@ nav img {
 
 .mobil{
     display: none;
+}
+
+/* on page navigation */
+
+.onPageNav{
+    float: right;
+    position: sticky;
+    top: var(--largeSpacer);
+    background-color: var(--lightBlue);
+    padding: var(--miniSpacer);
+    border-radius: 8px 0 0 8px;
+}
+
+.onPageNav li{
+    list-style: none;
+}
+
+.onPageNav a{
+    text-decoration: none;
+    color: var(--primaryBlue);
+    font-weight: bolder;
+}
+
+.onPageNav a:hover{
+    color: var(--iconBlue);
 }
 
 
@@ -627,7 +663,7 @@ nav img {
 
     .sectionTextWidthPhoto img{
         width: 25rem;
-        margin-bottom: var(--smallSpacer);
+        margin-bottom: var(--smallSpacer); 
     }
 
     .sectionTextWidthPhoto p{
