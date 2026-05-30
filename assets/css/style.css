@@ -547,6 +547,7 @@ nav img {
     padding: var(--miniSpacer);
     border-radius: 8px 0 0 8px;
     width: 20rem;
+    border: 2px solid var(--iconBlue);
 }
 
 .onPageNav li{
@@ -566,10 +567,40 @@ nav img {
 
 .priceOverview{
     top: var(--mediumSpacer);
+    /* overflow laver en scroll bar på onpage naven så det er muliget at køre igennem alle navigations punkterne hjælp fundet på https://www.w3schools.com/cssref/pr_pos_overflow.php*/
+    overflow-y: scroll; 
+    height: 25rem;
 }
+
 
 .privacyOverview{
     top: var(--largeSpacer);
+}
+
+/* priser til attester */
+.priceLabel{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 32rem;
+    align-items: end;
+}
+
+.priceLabel hr{
+    grid-column-end: span 2;
+    width: 32rem;
+    border: 1.3px solid var(--primaryBlue);
+}
+
+.priceLabel p{
+    margin: var(--miniSpacer) var(--smallSpacer) 0 ;
+}
+
+.price{
+    justify-self: right;
+}
+
+.textSection article{
+    margin-bottom: var(--smallSpacer);
 }
 
 
