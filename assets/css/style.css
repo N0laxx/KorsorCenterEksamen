@@ -215,7 +215,7 @@ nav img {
 
 /*Tekster */
 
-.sectionText p, .sectionText li, .sectionText h3{
+.sectionText p, .sectionText li, .sectionText h3, .sectionText h4 {
     max-width: 40rem;
     margin-bottom: var(--miniSpacer);
     margin-left: var(--smallSpacer);
