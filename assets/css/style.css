@@ -246,7 +246,7 @@ nav img {
 .linkCard{
     background-color: var(--lightGreen);
     padding: var(--mediumSpacer);
-    max-width: 30rem;
+    width: 25rem;
     height: 18rem;
     border-radius: 8px;
     box-shadow: 2px 3px 3px rgba(0, 0, 0, 0.25);
