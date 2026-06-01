@@ -65,7 +65,7 @@ h4 {
 }
 
 p {
-    font-size: 1rem;
+    font-size: 1.25rem;
 }
 
 .pFat {
@@ -73,7 +73,7 @@ p {
 }
 
 section {
-    margin-block: 4.688rem;
+    margin-block: var(--mediumSpacer);
 }
 
 /*  */
@@ -222,8 +222,9 @@ nav img {
     color: black;
 }
 
+/* Footer */
 footer {
-    background-color: #003E9B;
+    background: var(--primaryBlue);
 }
 
 footer h4 {
@@ -283,7 +284,7 @@ footer a, footer p {
     gap: var(--smallSpacer);
 }
 
-.btnTool {
+.btnTool, .navBtn {
     background: var(--lightBlue);
     color: var(--primaryBlue);
     padding: var(--miniSpacer);
@@ -295,25 +296,15 @@ footer a, footer p {
     gap: 0.5rem;
 }
 
-.btnTool:hover{
+.btnTool:hover, .navBtn:hover{
     background: #B2D6FF;
 }
 
 /*LINK SIDENlinks nav*/
 .linksNav{
-    margin: var(--smallSpacer) 0 var(--largeSpacer) 0;
     display: flex;
+    gap: var(--miniSpacer);
 }
-
-.navBtn {
-    background-color: var(--lightBlue);
-    padding: 0.938rem;
-    border-radius: 8px;
-    margin: 0 var(--miniSpacer) 0 0;
-    text-decoration: none;
-    color: #000000;
-}
-
 
 /*Generel card sektion styling*/
 /* Align-items stretch bruges til at alle kortene får samme højde i grided. */
@@ -324,7 +315,7 @@ footer a, footer p {
     align-items: stretch;
 }
 
-.linkCardGreen, .linkCardBlue {
+.linkCard {
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -345,15 +336,17 @@ footer a, footer p {
     margin-top: auto;
     display: flex;
     justify-content: flex-end;
+    align-items: center;
+    gap: var(--tinySpacer);
 }
 
-/* Styling for det grønne kort */
+/* Individuel styling for det grønne kort */
 .linkCardGreen {
-    background-color: var(--lightGreen);
+    background: var(--lightGreen);
 }
 
 .linkCardGreen:hover {
-    background-color: #D3E2D0;
+    background: #D3E2D0;
     box-shadow: var(--shadowHover);
 }
 
@@ -375,7 +368,6 @@ footer a, footer p {
 }
 
 .linkCardGreen p {
-    font-size: 1.25rem;
     padding-top: var(--miniSpacer);
 }
 
@@ -384,28 +376,27 @@ footer a, footer p {
     font-size: 1.2rem;
 }
 
-/* Styling for det blå kort */
+/* Individuel styling for det blå kort */
 .linkCardBlue {
-    background-color: var(--lightBlue);
+    background: var(--lightBlue);
 }
 
 .linkCardBlue:hover {
-    background-color: #B2D6FF;
+    background: #B2D6FF;
     box-shadow: var(--shadowHover);
 }
 
 .linkCardBlue i {
     font-size: 2.25rem;
     color: var(--iconBlue);
+    margin-right: var(--miniSpacer);
 }
 
 .linkCardBlue h3 {
-    margin-left: var(--miniSpacer);
     color: var(--primaryBlue);
 }
 
 .linkCardBlue p {
-    font-size: 1.25rem;
     padding-top: var(--miniSpacer);
 }
 
@@ -423,7 +414,7 @@ footer a, footer p {
     color: var(--darkRed);
 }
 
-/* Stylingen for billede kort */
+/* Individuel stylingen for billede kort */
 .imgCardSection {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -469,37 +460,70 @@ footer a, footer p {
 }
 
 .linkCardImgContent p {
-    font-size: 1.25rem;
     padding-top: var(--miniSpacer);
 }
 
-
-/* nyhedCard*/
-.nyhedCard{
-    max-width: 750px;
-    background-color: var(--lightBlue);
-    padding: 20px;
-    border-radius: 8px;
-    margin: var(--smallSpacer);
-    padding: var(--mediumSpacer);
-}
-
-.nyhedTitel{
+/* Individuel styling for nyheds card */
+.nyhedTitel {
     display: flex;
     justify-content: space-between;
 }
 
-.nyhedTitel p{
+.nyhedTitel p {
     line-height: 5px;
     font-size: smaller;
+}
+
+.sectionWithCardsAndPhotos {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2rem;
+    
+}
+
+.sectionWithCardsAndPhotosContent {
+    grid-column: 1 / 7;
+}
+
+.sectionWithCardsAndPhotosContent li{
+    font-size: 1.25rem;
+}
+
+.textSection {
+    width: 100%;
+}
+
+.textContent {
+    margin-block: var(--mediumSpacer);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.sectionWithCardsAndPhotosSidebar {
+    grid-column: 9 / 13;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.sectionWithCardsAndPhotosSidebar img {
+    width: 100%;
+    max-height: 40rem;
+    object-fit: cover;
+    border-radius: var(--smallBorderRadius);
+}
+
+.sidebarCards {
+    grid-template-columns: 1fr;
 }
 
 /*Personale */
 
 .staffButton{
-    background-color: var(--lightBlue);
+    background: var(--lightBlue);
     padding: 0.938rem;
-    border-radius: 8px;
+    border-radius: var(--smallBorderRadius);
 }
 
 .staffButtons{
@@ -507,7 +531,7 @@ footer a, footer p {
 }
 
 .staff{
-    background-color: var(--lightBlue);
+    background: var(--lightBlue);
     padding: var(--mediumSpacer) var(--smallSpacer) 0 var(--mediumSpacer);
 }
 
@@ -519,7 +543,7 @@ footer a, footer p {
 
 .staffArticle img{
     object-fit: cover;
-    border-radius: 8px;
+    border-radius: var(--smallBorderRadius);
 }
 
 .staffText{
@@ -655,32 +679,6 @@ footer a, footer p {
     padding: 2rem;
 }
 
-/*section med et billede*/
-.sectionTextWidthPhoto{
-    display: flex;
-    justify-content: space-between;
-}
-
-.sectionTextWidthPhoto img{
-    width: 30rem;
-    max-height: 40rem;
-    object-fit: cover;
-    border-radius: 8px;
-}
-
-.TextWidthPhoto p{
-    width: 60ch;
-    margin-top: var(--smallSpacer);
-}
-
-
-/*hele sectioner*/
-.contentSectionWidthCard{
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    margin-top: var(--mediumSpacer);
-    justify-items: end;
-}
 
 .mobil{
     display: none;
@@ -691,9 +689,9 @@ footer a, footer p {
 .onPageNav{
     float: right;
     position: sticky;
-    background-color: var(--lightBlue);
+    background: var(--lightBlue);
     padding: var(--miniSpacer);
-    border-radius: 8px 0 0 8px;
+    border-radius: var(--smallBorderRadius) 0 0 var(--smallBorderRadius);
     width: 20rem;
     border: 2px solid var(--iconBlue);
 }
@@ -746,11 +744,6 @@ footer a, footer p {
 .price{
     justify-self: right;
 }
-
-.textSection article{
-    margin-bottom: var(--smallSpacer);
-}
-
 
 @media (max-width: 992px) {
     .desktop{
@@ -837,27 +830,6 @@ footer a, footer p {
         font-size: 1.2rem;
     }
 
-    /*section med et billede*/
-    .sectionTextWidthPhoto{
-       width: 30rem;
-       flex-direction: column;
-    }
-
-    .sectionTextWidthPhoto img{
-        width: 25rem;
-        margin-bottom: var(--smallSpacer); 
-    }
-
-    .sectionTextWidthPhoto p{
-        margin-bottom: var(--miniSpacer);
-    }
-
-    /*section med card */
-
-    .contentSectionWidthCard{
-        grid-template-columns: 1fr;
-    }
-
 }
 
 @media (max-width: 768px) {
@@ -894,31 +866,20 @@ footer a, footer p {
     margin: var(--smallSpacer) 0 var(--largeSpacer) 0;
     display: flex;
 }
+
 .navBtn {
-    background-color: var(--lightBlue);
+    background: var(--lightBlue);
     padding: 0.938rem;
-    border-radius: 8px;
+    border-radius: var(--smallBorderRadius);
     margin: 0 var(--miniSpacer) 0 0;
     text-decoration: none;
     color: #000000;
-
+}
 /*desktop version*/
 .desktop{
     display: none;
 }
 
-}
-
-
-}
-
-/* nyhedCard*/
-.nyhedCard{
-    max-width: 750px;
-    background-color: var(--lightBlue);
-    padding: 20px;
-    border-radius: 8px;
-    margin: var(--smallSpacer);
 }
 
 .nyhedTitel{
@@ -931,34 +892,6 @@ footer a, footer p {
     font-size: smaller;
 }
 
-/*Personale */
-
-.staffButton{
-    background-color: var(--lightBlue);
-    padding: 0.938rem;
-    border-radius: 8px;
-}
-
-.staffButtons{
-   margin-top: var(--smallSpacer); 
-}
-
-.staff{
-    background-color: var(--lightBlue);
-    padding: var(--mediumSpacer) var(--smallSpacer) 0 var(--mediumSpacer);
-}
-
-.staffArticle{
-    display: flex;
-    max-width: 80.25rem;
-    margin-top: var(--mediumSpacer);
-}
-
-.staffArticle img{
-    object-fit: cover;
-    border-radius: 8px;
-}
-
 .staffText{
     max-width: 45rem ;
     margin: var(--miniSpacer) var(--smallSpacer);
@@ -966,9 +899,4 @@ footer a, footer p {
 
 .occupation{
     margin: 0  0 var(--miniSpacer) var(--smallSpacer);
-}
-
-/*text section */
-.sectionTextWidthPhoto p{
-    width: 50ch;
 }
