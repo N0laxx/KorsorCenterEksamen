@@ -213,9 +213,19 @@ nav img {
     color: black;
 }
 
-.sectionText p{
-    max-width: 53.125rem;
+/*Tekster */
+
+.sectionText p, .sectionText li, .sectionText h3, .sectionText h4 {
+    max-width: 40rem;
+    margin-bottom: var(--miniSpacer);
+    margin-left: var(--smallSpacer);
 }
+
+.sectionTitel{
+    max-width: 40rem;
+}
+
+
 
 /*links nav*/
 .linksNav{
@@ -236,7 +246,7 @@ nav img {
 .linkCard{
     background-color: var(--lightGreen);
     padding: var(--mediumSpacer);
-    max-width: 30rem;
+    width: 25rem;
     height: 18rem;
     border-radius: 8px;
     box-shadow: 2px 3px 3px rgba(0, 0, 0, 0.25);
@@ -269,16 +279,52 @@ nav img {
     color: var(--darkGreen);
 }
 
-.cardFooter{
-    display: flex;
-    justify-content: flex-end;
-    margin-top: var(--smallSpacer);
-}
-
 .linkSection{
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
 }
+
+/*cards til på siden*/
+.onSiteCardBody{
+    background-color: var(--lightBlue);
+    width: 27rem;
+    height: 20rem;
+    border-radius: 8px;
+    box-shadow: 2px 3px 3px rgba(0, 0, 0, 0.25);
+    margin: var(--miniSpacer);
+}
+
+.onSiteCardBody a{
+    text-decoration: none;
+    color: #000000;
+}
+
+.onSiteCardHeader h3, .onSiteCardHeader i{
+    color: var(--primaryBlue);
+}
+
+.onSiteCardHeader h3,.onSiteCardHeader i,.onSiteCardBody p{
+    margin: 0 var(--smallSpacer);
+}
+
+.onSiteCardHeader i{
+    margin-top: var(--smallSpacer);
+    font-size: 35px;
+}
+
+.onSiteCardFooter{
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    margin-right: var(--miniSpacer);
+}
+
+.onSiteCardFooter p{
+    font-size: small;
+    color: var(--iconBlue);
+    margin-top: var(--mediumSpacer);
+}
+
 
 /* nyhedCard*/
 .nyhedCard{
@@ -287,6 +333,7 @@ nav img {
     padding: 20px;
     border-radius: 8px;
     margin: var(--smallSpacer);
+    padding: var(--mediumSpacer);
 }
 
 .nyhedTitel{
@@ -460,8 +507,110 @@ nav img {
     padding: 2rem;
 }
 
+/*section med et billede*/
+.sectionTextWidthPhoto{
+    display: flex;
+    justify-content: space-between;
+}
+
+.sectionTextWidthPhoto img{
+    width: 30rem;
+    max-height: 40rem;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.TextWidthPhoto p{
+    width: 60ch;
+    margin-top: var(--smallSpacer);
+}
+
+
+/*hele sectioner*/
+.contentSectionWidthCard{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: var(--mediumSpacer);
+    justify-items: end;
+}
+
+.mobil{
+    display: none;
+}
+
+/* on page navigation */
+
+.onPageNav{
+    float: right;
+    position: sticky;
+    background-color: var(--lightBlue);
+    padding: var(--miniSpacer);
+    border-radius: 8px 0 0 8px;
+    width: 20rem;
+    border: 2px solid var(--iconBlue);
+}
+
+.onPageNav li{
+    list-style: none;
+    margin-top: 0.5rem;
+}
+
+.onPageNav a{
+    text-decoration: none;
+    color: var(--primaryBlue);
+    font-weight: bolder;
+}
+
+.onPageNav a:hover{
+    color: var(--iconBlue);
+}
+
+.priceOverview{
+    top: var(--mediumSpacer);
+    /* overflow laver en scroll bar på onpage naven så det er muliget at køre igennem alle navigations punkterne hjælp fundet på https://www.w3schools.com/cssref/pr_pos_overflow.php*/
+    overflow-y: scroll; 
+    height: 25rem;
+}
+
+
+.privacyOverview{
+    top: var(--largeSpacer);
+}
+
+/* priser til attester */
+.priceLabel{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 32rem;
+    align-items: end;
+}
+
+.priceLabel hr{
+    grid-column-end: span 2;
+    width: 32rem;
+    border: 1.3px solid var(--primaryBlue);
+}
+
+.priceLabel p{
+    margin: var(--miniSpacer) var(--smallSpacer) 0 ;
+}
+
+.price{
+    justify-self: right;
+}
+
+.textSection article{
+    margin-bottom: var(--smallSpacer);
+}
+
 
 @media (max-width: 992px) {
+    .desktop{
+        display:none
+    }
+    .mobil{
+        display: block;
+    }
     /* Navigation */
     nav {
         padding: 0 2rem;
@@ -539,6 +688,28 @@ nav img {
     .value {
         font-size: 1.2rem;
     }
+
+    /*section med et billede*/
+    .sectionTextWidthPhoto{
+       width: 30rem;
+       flex-direction: column;
+    }
+
+    .sectionTextWidthPhoto img{
+        width: 25rem;
+        margin-bottom: var(--smallSpacer); 
+    }
+
+    .sectionTextWidthPhoto p{
+        margin-bottom: var(--miniSpacer);
+    }
+
+    /*section med card */
+
+    .contentSectionWidthCard{
+        grid-template-columns: 1fr;
+    }
+
 }
 
 @media (max-width: 768px) {
@@ -566,7 +737,6 @@ nav img {
 
 /* Text section */
 
-
 .sectionText p{
     max-width: 53.125rem;
 }
@@ -583,7 +753,15 @@ nav img {
     margin: 0 var(--miniSpacer) 0 0;
     text-decoration: none;
     color: #000000;
+
+/*desktop version*/
+.desktop{
+    display: none;
 }
+
+}
+
+
 }
 /*cards med links*/
 
@@ -626,8 +804,14 @@ nav img {
 .cardFooter{
     display: flex;
     justify-content: flex-end;
-    margin-top: var(--smallSpacer);
 }
+
+.cardFooter p{
+    padding-top: 0;
+    padding-right: 0.8rem;
+    align-items: center;
+}
+
 
 .linkSection{
     display: grid;
@@ -689,7 +873,10 @@ nav img {
 .occupation{
     margin: 0  0 var(--miniSpacer) var(--smallSpacer);
 }
-
+/*text section */
+.sectionTextWidthPhoto p{
+    width: 50ch;
+}
 @media (max-width: 768px) {
 
 .site-footer .footer-logo img {
