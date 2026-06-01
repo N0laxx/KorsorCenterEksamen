@@ -1,4 +1,5 @@
-﻿*, *::before, *::after {
+﻿@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+*, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -65,6 +66,14 @@ h4 {
 
 p {
     font-size: 1rem;
+}
+
+.pFat {
+    font-weight: 600;
+}
+
+section {
+    margin-block: 4.688rem;
 }
 
 /*  */
@@ -213,25 +222,41 @@ nav img {
     color: black;
 }
 
-/*Tekster */
-
-.sectionText p, .sectionText li, .sectionText h3, .sectionText h4 {
-    max-width: 40rem;
-    margin-bottom: var(--miniSpacer);
-    margin-left: var(--smallSpacer);
+/* Titel og hjælpeknapper */
+.sectionTitel {
+    display: flex;
+    gap: 2.2rem;
+    align-items: center;
+    margin-bottom: var(--smallSpacer);
 }
 
-.sectionTitel{
-    max-width: 40rem;
+.helpTools {
+    display: flex;
+    gap: var(--smallSpacer);
 }
 
+.btnTool {
+    background: var(--lightBlue);
+    color: var(--primaryBlue);
+    padding: var(--miniSpacer);
+    border-radius: var(--smallBorderRadius);
+    text-decoration: none;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
 
+.btnTool:hover{
+    background: #B2D6FF;
+}
 
-/*links nav*/
+/*LINK SIDENlinks nav*/
 .linksNav{
     margin: var(--smallSpacer) 0 var(--largeSpacer) 0;
     display: flex;
 }
+
 .navBtn {
     background-color: var(--lightBlue);
     padding: 0.938rem;
@@ -241,88 +266,124 @@ nav img {
     color: #000000;
 }
 
-/*cards med links*/
 
-.linkCard{
-    background-color: var(--lightGreen);
-    padding: var(--mediumSpacer);
-    width: 25rem;
-    height: 18rem;
-    border-radius: 8px;
-    box-shadow: 2px 3px 3px rgba(0, 0, 0, 0.25);
-    margin: var(--miniSpacer);
+/*Generel card sektion styling*/
+/* Align-items stretch bruges til at alle kortene får samme højde i grided. */
+.cardSection {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2rem;
+    align-items: stretch;
 }
 
-.linkCard a{
+.linkCardGreen:nth-child(1), .linkCardBlue:nth-child(1) {
+    grid-column: 1 / 5;
+}
+
+.linkCardGreen:nth-child(2), .linkCardBlue:nth-child(2) {
+    grid-column: 5 / 9;
+}
+
+.linkCardGreen:nth-child(3), .linkCardBlue:nth-child(3) {
+    grid-column: 9 / 13;
+}
+
+.linkCardGreen, .linkCardBlue {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
     text-decoration: none;
-    color: #000000;
+    color: hsl(0, 0%, 0%);
+    padding: var(--mediumSpacer);
+    border-radius: var(--smallBorderRadius);
+    box-shadow: var(--shadowStandard);
+    cursor: pointer;
 }
 
-
-.linkCard hr{
-    width: 5.62rem;
-    border-radius: 20px;
-    border: 1.5px solid var(--darkGreen);
-    margin-top: var(--tinySpacer);
-}
-
-.linkCard p{
-    padding-top: var(--miniSpacer);
-}
-
-.cardHeader{
+.cardHeader {
     display: flex;
 }
 
-.cardHeader h3{
+.cardFooter {
+    margin-top: auto;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Styling for det grønne kort */
+.linkCardGreen {
+    background-color: var(--lightGreen);
+}
+
+.linkCardGreen:hover {
+    background-color: #D3E2D0;
+    box-shadow: var(--shadowHover);
+}
+
+.linkCardGreen hr{
+    width: var(--largeSpacer);
+    border-radius: var(--largeBorderRadius);
+    border: 2px solid var(--darkGreen);
+    margin-top: var(--tinySpacer);
+}
+
+.linkCardGreen i {
+    font-size: 2.25rem;
+    color: var(--iconGreen);
+}
+
+.linkCardGreen h3{
     margin-left: var(--miniSpacer);
     color: var(--darkGreen);
 }
 
-.linkSection{
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+.linkCardGreen p {
+    font-size: 1.25rem;
+    padding-top: var(--miniSpacer);
 }
 
-/*cards til på siden*/
-.onSiteCardBody{
+.linkIcon {
+    color: var(--darkGreen);
+    font-size: 1.2rem;
+}
+
+/* Styling for det blå kort */
+.linkCardBlue {
     background-color: var(--lightBlue);
-    width: 27rem;
-    height: 20rem;
-    border-radius: 8px;
-    box-shadow: 2px 3px 3px rgba(0, 0, 0, 0.25);
-    margin: var(--miniSpacer);
 }
 
-.onSiteCardBody a{
-    text-decoration: none;
-    color: #000000;
+.linkCardBlue:hover {
+    background-color: #B2D6FF;
+    box-shadow: var(--shadowHover);
 }
 
-.onSiteCardHeader h3, .onSiteCardHeader i{
+.linkCardBlue i {
+    font-size: 2.25rem;
+    color: var(--iconBlue);
+}
+
+.linkCardBlue h3 {
+    margin-left: var(--miniSpacer);
     color: var(--primaryBlue);
 }
 
-.onSiteCardHeader h3,.onSiteCardHeader i,.onSiteCardBody p{
-    margin: 0 var(--smallSpacer);
+.linkCardBlue p {
+    font-size: 1.25rem;
+    padding-top: var(--miniSpacer);
 }
 
-.onSiteCardHeader i{
-    margin-top: var(--smallSpacer);
-    font-size: 35px;
+.cornerButton {
+    padding: var(--tinySpacer) var(--tinySpacer);
+    border-right: 2.5px solid var(--primaryBlue);
+    border-bottom: 2.5px solid var(--primaryBlue);
+    border-bottom-right-radius: var(--largeBorderRadius);
+    color: var(--primaryBlue);
+    font-size: 1.1rem;
+    font-weight: 600;
 }
 
-.onSiteCardFooter{
-    display: flex;
-    flex-direction: column;
-    align-items: end;
-    margin-right: var(--miniSpacer);
-}
-
-.onSiteCardFooter p{
-    font-size: small;
-    color: var(--iconBlue);
-    margin-top: var(--mediumSpacer);
+.bloodIcon.bloodIcon {
+    color: var(--darkRed);
 }
 
 
@@ -762,60 +823,6 @@ nav img {
 }
 
 
-}
-/*cards med links*/
-
-.linkCard{
-    background-color: var(--lightGreen);
-    padding: var(--mediumSpacer);
-    max-width: 30rem;
-    height: 18rem;
-    border-radius: 8px;
-    box-shadow: 2px 3px 3px rgba(0, 0, 0, 0.25);
-    margin: var(--miniSpacer);
-}
-
-.linkCard a{
-    text-decoration: none;
-    color: #000000;
-}
-
-
-.linkCard hr{
-    width: 5.62rem;
-    border-radius: 20px;
-    border: 1.5px solid var(--darkGreen);
-    margin-top: var(--tinySpacer);
-}
-
-.linkCard p{
-    padding-top: var(--miniSpacer);
-}
-
-.cardHeader{
-    display: flex;
-}
-
-.cardHeader h3{
-    margin-left: var(--miniSpacer);
-    color: var(--darkGreen);
-}
-
-.cardFooter{
-    display: flex;
-    justify-content: flex-end;
-}
-
-.cardFooter p{
-    padding-top: 0;
-    padding-right: 0.8rem;
-    align-items: center;
-}
-
-
-.linkSection{
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
 }
 
 /* nyhedCard*/
