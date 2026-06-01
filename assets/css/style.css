@@ -222,6 +222,10 @@ nav img {
     color: black;
 }
 
+footer {
+    background: var(--primaryBlue);
+}
+
 /* Titel og hjælpeknapper */
 .sectionTitel {
     display: flex;
@@ -286,6 +290,14 @@ nav img {
 
 .linkCardGreen:nth-child(3), .linkCardBlue:nth-child(3) {
     grid-column: 9 / 13;
+}
+
+.linkCardImg:nth-child(1) {
+    grid-column: 1 / 7;
+}
+
+.linkCardImg:nth-child(2) {
+    grid-column: 7 / 13;
 }
 
 .linkCardGreen, .linkCardBlue {
@@ -384,6 +396,49 @@ nav img {
 
 .bloodIcon.bloodIcon {
     color: var(--darkRed);
+}
+
+/* Stylingen for billede kort */
+.linkCardImg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--lightBlue);
+    border-radius: var(--smallBorderRadius);
+    overflow: hidden;
+    text-decoration: none;
+    color: black;
+    box-shadow: var(--shadowStandard);
+}
+
+.linkCardImg:hover {
+    background: #B2D6FF;
+    box-shadow: var(--shadowHover);
+}
+
+.linkCardImgContent {
+    padding: var(--miniSpacer);
+    display: flex;
+    flex-direction: column;
+}
+
+.cardImg {
+    height: 22rem;
+    overflow: hidden;
+}
+
+.cardImg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.linkCardImgContent h3 {
+    color: var(--primaryBlue);
+}
+
+.linkCardImgContent p {
+    font-size: 1.25rem;
+    padding-top: var(--miniSpacer);
 }
 
 
@@ -880,13 +935,8 @@ nav img {
 .occupation{
     margin: 0  0 var(--miniSpacer) var(--smallSpacer);
 }
+
 /*text section */
 .sectionTextWidthPhoto p{
     width: 50ch;
-}
-@media (max-width: 768px) {
-
-.site-footer .footer-logo img {
-    filter: brightness(0) invert(1);
-}
 }
