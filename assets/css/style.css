@@ -1,4 +1,8 @@
 ﻿@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+html {
+    scroll-behavior: smooth;
+}
+
 *, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
@@ -224,6 +228,173 @@ nav img {
 
 .burgerButton:hover {
     color: black;
+}
+
+/*  */
+/* Header forside */
+/*  */
+.landingPageHero {
+    background-image: url("../img/headerImg.jpg");
+    background-size: cover;
+    background-position: center 70%;
+    min-height: 90vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.landingPageHeroContent {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    align-items: center;
+    padding: var(--mediumSpacer) var(--largeSpacer);
+    gap: 2rem;
+}
+
+.welcome {
+    background: white;
+    padding: 40px;
+    border-radius: var(--largeBorderRadius);
+}
+
+.welcome {
+    grid-column: 1 / 7;
+}
+
+.genrelInfoCard {
+    background: var(--lightBlue);
+    padding: var(--mediumSpacer);
+    border-radius: var(--largeBorderRadius) var(--largeBorderRadius) 0 0;
+}
+
+.genrelInfoCard {
+    grid-column: 8 / 13;
+}
+
+.genrelInfoCardContent {
+    border: 2px solid var(--primaryBlue);
+    padding: var(--mediumSpacer);
+    border-radius: var(--largeBorderRadius) var(--largeBorderRadius) 0 0;
+}
+
+.dayAndTimeContainer {
+    display: flex;
+    justify-content: space-between;
+    margin: var(--tinySpacer) 0;
+}
+
+.genrelInfoCardContent a {
+    display: block;
+    text-align: right;
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--primaryBlue);
+    margin-bottom: var(--mediumSpacer);
+}
+
+.genrelInfoCardContent a:hover {
+    text-decoration: underline;
+}
+
+.genrelInfoCard button {
+    font-size: 1.5rem;
+    width: 100%;
+    padding: 15px;
+    border-radius: var(--largeBorderRadius);
+    border: 1px solid var(--primaryBlue);
+    background: none;
+    color: var(--primaryBlue);
+    cursor: pointer;
+    margin-top: 2rem;
+    margin-bottom: 22rem;
+    transition: 0.4s ease;
+}
+
+.genrelInfoCard button:hover {
+    background: var(--primaryBlue);
+    color: white;
+}
+
+/*  */
+/* Scroll pil */
+/*  */
+.scrollDown {
+    position: absolute;
+    bottom: 10rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+.scrollDown a {
+    width: 5rem;
+    height: 5rem;
+    border-radius: 50px;
+    background: var(--primaryBlue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    text-decoration: none;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+/*  */
+/* Akut oplysninger */
+/*  */
+.emergencyBar {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background:var(--lightRed);
+}
+
+.emergencyBarContent {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    padding: var(--mediumSpacer);
+    flex-wrap: wrap;
+}
+
+.emergencyTitle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #b30000;
+    font-size: 2rem;
+}
+
+.emergencyBarInformation {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.emergencyBarInformation p {
+    color: var(--darkRed);
+}
+
+.emergencyBarInformation hr {
+    border: none;
+    width: 1px;
+    height: 1.5rem;
+    background: var(--darkRed);
 }
 
 /* Footer */
