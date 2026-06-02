@@ -758,6 +758,76 @@ footer a, footer p {
 }
 
 /*  */
+/* Før dit lægebesøg cyklus? */
+/*  */
+.patientJourneySection {
+    background: var(--lightBlue);
+    padding: var(--mediumSpacer);
+    margin-inline: -100px;
+    padding-inline: 100px;
+}
+
+.patientJourneySection .btnTool {
+    margin-bottom: var(--smallSpacer);
+    border: 2px solid var(--primaryBlue);
+}
+
+.patientJourneyContainer{
+    display: grid;
+    grid-template-columns:1fr auto 1fr auto 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.journeyColumn {
+    display: flex;
+    flex-direction: column;
+}
+
+.journeyHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--miniSpacer);
+    margin-bottom: var(--tinySpacer);
+}
+
+.journeyHeader i {
+    font-size: 2.5rem;
+    color: var(--iconBlue);
+}
+
+.journeyColumn hr {
+    width: var(--largeSpacer);
+    border: 2px solid var(--primaryBlue);
+    border-radius: var(--largeBorderRadius);
+    margin-bottom: var(--smallSpacer);
+}
+
+.journeyColumn p {
+    max-width: 28rem;
+}
+
+.journeyArrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.journeyArrow i {
+    font-size: 3rem;
+    color: var(--primaryBlue);
+}
+
+.journeyColumn a {
+    color: black;
+}
+
+.journeyColumn a:hover {
+    color: var(--primaryBlue);
+}
+
+/*  */
 /*Personale */
 /*  */
 .staffButton{
