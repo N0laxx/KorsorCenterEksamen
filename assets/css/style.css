@@ -85,6 +85,50 @@ section {
 }
 
 /*  */
+/* Sprogskifter */
+/*  */
+.languageSwitch {
+    margin-inline: 100px;
+    margin-block: var(--tinySpacer);
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    gap: 1rem;
+    font-size: 1.2rem;
+    
+}
+
+.languageSwitchButtons {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    border: 2px solid var(--primaryBlue);
+    border-radius: 50px;
+    padding: 0.4rem;
+}
+
+.langButton {
+    border: none;
+    background: transparent;
+    padding: 1rem 1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.2s ease;
+    color: black;
+}
+
+.langButton:hover {
+    background: var(--lightBlue);
+}
+
+.langButton.activeButton {
+    background: var(--primaryBlue);
+    color: white;
+    font-weight: bold;
+}
+
+/*  */
 /* Navigationsbar */
 /*  */
 nav {
@@ -237,7 +281,7 @@ nav img {
     background-image: url("../img/headerImg.jpg");
     background-size: cover;
     background-position: center 70%;
-    min-height: 90vh;
+    min-height: 85vh;
     position: relative;
     overflow: hidden;
 }
