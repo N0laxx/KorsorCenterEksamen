@@ -441,6 +441,10 @@ nav img {
     background: var(--darkRed);
 }
 
+.emergencyBarNotAbsolute {
+    position: static;
+}
+
 /* Footer */
 footer {
     background: var(--primaryBlue);
