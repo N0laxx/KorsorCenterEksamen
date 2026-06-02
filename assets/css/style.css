@@ -516,6 +516,7 @@ footer a, footer p {
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    white-space: nowrap;
 }
 
 .btnTool:hover, .navBtn:hover{
@@ -745,8 +746,20 @@ footer a, footer p {
     margin-top: auto;
 }
 
-/*Personale */
+.priceDiv {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 2px solid black;
+    margin-bottom: var(--miniSpacer);
+}
 
+.noList {
+    list-style: none;
+}
+
+/*  */
+/*Personale */
+/*  */
 .staffButton{
     background: var(--lightBlue);
     padding: 0.938rem;
@@ -910,11 +923,13 @@ footer a, footer p {
 .onPageNav{
     position: fixed;
     right: 0;
-    top: 12rem;
+    top: 9rem;
     background: var(--lightBlue);
     padding: var(--miniSpacer) var(--mediumSpacer);
     border-radius: var(--smallBorderRadius) 0 0 var(--smallBorderRadius);
     border: 2px solid var(--primaryBlue);
+    max-width: 40rem;
+    overflow: visible;
 }
 
 .onPageNav li{
