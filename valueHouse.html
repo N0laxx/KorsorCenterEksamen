@@ -243,26 +243,36 @@
           <div class="walls"></div>
           <div class="houseBodyValues">
             <!-- Mission-->
-            <button class="mission">Mission</button>
+            <button class="mission" data-modal="mission">Mission</button>
             <!-- Værdier-->
             <ul class="values">
               <li>
-                <button class="value">Fællesskab</button>
+                <button class="value" data-modal="faellesskab">
+                  Fællesskab
+                </button>
               </li>
               <li>
-                <button class="value">Trivsel</button>
+                <button class="value" data-modal="trivsel">Trivsel</button>
               </li>
               <li>
-                <button class="value">Læringskultur</button>
+                <button class="value" data-modal="laeringskultur">
+                  Læringskultur
+                </button>
               </li>
               <li>
-                <button class="value">Kvalitet i patientarbejdet</button>
+                <button class="value" data-modal="kvalitet">
+                  Kvalitet i patientarbejdet
+                </button>
               </li>
               <li>
-                <button class="value">Samfundsmæssigt engagement</button>
+                <button class="value" data-modal="samfund">
+                  Samfundsmæssigt engagement
+                </button>
               </li>
               <li>
-                <button class="value">Tillid og troværdighed</button>
+                <button class="value" data-modal="tillid">
+                  Tillid og troværdighed
+                </button>
               </li>
             </ul>
           </div>
@@ -271,6 +281,21 @@
         <!-- Fundament -->
         <div class="fundament"></div>
       </section>
+      <div id="houseModal">
+        <div class="houseModalContent">
+          <button id="houseModalClose"><i class="fa-solid fa-circle-xmark"></i></button>
+          <h3 id="houseModalTitle"></h3>
+          <div id="houseModalText"></div>
+          <div id="houseModalNav">
+            <button id="houseModalPrev">
+              <i class="fa-solid fa-arrow-left-long"></i> Forrige
+            </button>
+            <button id="houseModalNext">
+              Næste <i class="fa-solid fa-arrow-right-long"></i>
+            </button>
+          </div>
+        </div>
+      </div>
     </main>
     <footer>
       <div class="footerContent">
