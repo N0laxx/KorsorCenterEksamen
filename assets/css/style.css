@@ -80,6 +80,15 @@ p {
     font-weight: 600;
 }
 
+.pSmall {
+    font-size: 1rem;
+}
+
+.pRed {
+    color: var(--darkRed);
+    font-weight: 600;
+}
+
 section {
     margin-block: var(--mediumSpacer);
 }
@@ -702,7 +711,6 @@ footer a, footer p {
     display: grid;
     grid-template-columns: repeat(12, 1fr);
     gap: 2rem;
-    
 }
 
 .sectionWithCardsAndPhotosContent {
@@ -757,19 +765,37 @@ footer a, footer p {
     list-style: none;
 }
 
+.divRed {
+    background: var(--lightRed);
+    padding: var(--smallSpacer);
+    border-radius: var(--smallBorderRadius);
+}
+
 /*  */
 /* Før dit lægebesøg cyklus? */
 /*  */
-.patientJourneySection {
+.fullWidthBlueSection {
     background: var(--lightBlue);
     padding: var(--mediumSpacer);
     margin-inline: -100px;
     padding-inline: 100px;
 }
 
-.patientJourneySection .btnTool {
+.fullWidthBlueSection .btnTool {
     margin-bottom: var(--smallSpacer);
     border: 2px solid var(--primaryBlue);
+}
+
+.fullWidthBlueSectionFlex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.fullWidthBlueSectionFlex i {
+    font-size: 15rem;
+    color: var(--iconBlue);
+    margin-right: var(--largeSpacer);
 }
 
 .patientJourneyContainer{
@@ -793,7 +819,7 @@ footer a, footer p {
 
 .journeyHeader i {
     font-size: 2.5rem;
-    color: var(--iconBlue);
+    margin-right: 0;
 }
 
 .journeyColumn hr {
