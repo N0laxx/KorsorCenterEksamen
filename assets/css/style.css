@@ -499,8 +499,13 @@ footer a, footer p {
     display: flex;
     gap: 2.2rem;
     align-items: center;
-    margin-inline: 100px;
 }
+
+.sectionTitel h1, .h2Margin {
+    margin-left: 100px;
+}
+
+
 
 .helpTools {
     display: flex;
@@ -539,6 +544,10 @@ footer a, footer p {
     align-items: stretch;
     margin-top: var(--miniSpacer);
     margin-inline: 100px;
+}
+
+.sectionWithCardsAndPhotosSidebar .cardSection {
+    margin-inline: 0;
 }
 
 .linkCard {
@@ -1223,6 +1232,7 @@ footer a, footer p {
 
     .landingPageHeroContent {
         padding-inline: var(--mediumSpacer);
+        gap: 1rem;
     }
 
     .cardSection {
@@ -1233,11 +1243,15 @@ footer a, footer p {
         grid-template-columns: repeat(2, 1fr);
     }
 
+    .fullWidthBlueSectionFlex {
+        flex-direction: column;
+    }
+
 }
 
 @media (max-width: 1250px) {
-    main {
-        padding-inline: 2rem;
+    .landingPageHero {
+        height: 95vh;
     }
 
     nav {
@@ -1261,13 +1275,16 @@ footer a, footer p {
     .welcome, .genrelInfoCard {
         grid-column: 1 / -1;
     }
-
-    .landingPageHeroContent {
-        padding-inline: var(--largeSpacer);
-    }
-
     .scrollDown a {
         display: none;
+    }
+
+    .genrelInfoCardContent a {
+        margin-bottom: var(--smallSpacer);
+    }
+
+    .genrelInfoCard button {
+        font-size: 1.2rem;
     }
 }
 
@@ -1369,23 +1386,23 @@ footer a, footer p {
 
 @media (max-width: 992px) {
     h1 {
-        font-size: 2.75rem;
+        font-size: 2.25rem;
     }
     
     h2 {
-        font-size: 2.15rem;
+        font-size: 2rem;
     }
     
     h3 {
-        font-size: 1.75rem;
+        font-size: 1.5rem;
     }
     
     h4 {
-        font-size: 1.35rem;
+        font-size: 1.25rem;
     }
     
     p {
-        font-size: 1.15rem;
+        font-size: 1rem;
     }
 
     .roof {
@@ -1424,7 +1441,7 @@ footer a, footer p {
         align-items: start;
     }
 
-    .cardSection, .imgCardSection, .footerContentColumns {
+    .cardSection, .imgCardSection {
         grid-template-columns: 1fr;
     }
     
@@ -1435,23 +1452,23 @@ footer a, footer p {
 
 @media (max-width: 768px) {
     h1 {
-        font-size: 2.25rem;
-    }
-    
-    h2 {
         font-size: 2rem;
     }
     
-    h3 {
+    h2 {
         font-size: 1.5rem;
     }
     
-    h4 {
+    h3 {
         font-size: 1.25rem;
     }
     
-    p {
+    h4 {
         font-size: 1rem;
+    }
+    
+    p {
+        font-size: 0.8rem;
     }
 
     .sectionTitel, .cardSection, .imgCardSection, .languageSwitch {
@@ -1530,5 +1547,50 @@ footer a, footer p {
     
     .onPageNav {
         display: none;
+    }
+
+    .emergencyBarContent {
+        flex-direction: column;
+        gap: 0.1rem;
+        padding: var(--tinySpacer);
+    }
+
+    .emergencyBarInformation {
+        gap: 0.3rem;
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+    .emergencyBarInformation hr {
+        display: none;
+    }
+
+    .footerContentColumns {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .footerContentColumn:nth-child(1), .footerContentColumn:nth-child(2), .footerContentColumn:nth-child(3) {
+        grid-column: 1 / -1;
+    }
+
+    .footerLinks {
+        margin-left: 0;
+        align-items: flex-start;
+    }
+
+    .footerContent img {
+        width: 100%;
+        height: auto;
+    }
+
+    .btnTool, .navBtn {
+    padding: var(--miniSpacer);
+    font-size: 1rem;
+    gap: 0.3rem;
+    }
+
+    .btnTool img {
+        height: 1rem;
+        width: auto;
     }
 }
