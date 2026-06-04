@@ -93,7 +93,7 @@ section {
 /* Sprogskifter */
 /*  */
 .languageSwitch {
-    margin-inline: 100px;
+    margin-inline: 5rem;
     margin-block: var(--tinySpacer);
     display: flex;
     align-items: center;
@@ -164,7 +164,7 @@ nav img {
     text-decoration: none;
     color: black;
     border-radius: var(--largeBorderRadius);
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     transition: 0.2s ease;
 }
 
@@ -180,7 +180,7 @@ nav img {
 /* Her er koden til active stadiet, altså blå med streg under */
 .navLinkContainer a.active {
     color: var(--primaryBlue);
-    font-weight: bold;
+    
 }
 
 /* For at kunne sætte aktiv-stadiet på linket bruger vi pseudo-elementet ::after. For at kunne vise selve stregen skal vi bruge content: ";, position absoloute ligger sig til a linket den hører til. For at den får den rette bredde, bruges Width: calc(100% - 2rem), som gør stregen ligeså bred som hele containeren og derefter trækker plads fra både højre og venstre.*/
@@ -286,7 +286,7 @@ nav img {
     background-image: url("../img/headerImg.jpg");
     background-size: cover;
     background-position: center 70%;
-    min-height: 85vh;
+    min-height: 80vh;
     position: relative;
     overflow: hidden;
 }
@@ -302,7 +302,7 @@ nav img {
 
 .welcome {
     background: white;
-    padding: 40px;
+    padding: var(--smallSpacer);
     border-radius: var(--largeBorderRadius);
     grid-column: 1 / 7;
 }
@@ -316,7 +316,7 @@ nav img {
 
 .genrelInfoCardContent {
     border: 2px solid var(--primaryBlue);
-    padding: var(--mediumSpacer);
+    padding: var(--smallSpacer);
     border-radius: var(--largeBorderRadius);
 }
 
@@ -348,7 +348,6 @@ nav img {
     background: none;
     color: var(--primaryBlue);
     cursor: pointer;
-    margin-block: 2rem;
     transition: 0.4s ease;
 }
 
@@ -362,7 +361,7 @@ nav img {
 /*  */
 .scrollDown {
     position: absolute;
-    bottom: 10rem;
+    bottom: 6rem;
     left: 50%;
     transform: translateX(-50%);
     z-index: 10;
@@ -411,7 +410,7 @@ nav img {
     align-items: center;
     justify-content: center;
     gap: 2rem;
-    padding: var(--mediumSpacer);
+    padding: var(--smallSpacer);
     flex-wrap: wrap;
 }
 
@@ -1128,52 +1127,58 @@ footer a, footer p {
     justify-self: right;
 }
 
-@media (min-width: 1921px) {
-}
-
 @media (max-width: 1915px) {
+    .languageSwitch {
+        margin-inline: 50px;
+    }
+
+    nav {
+        padding-inline: 50px;
+    }
+
     .navLinkContainer {
-        gap: 0.5rem;
+        gap: 0.4rem;
     }
 
-    .navLinkContainer a {
-        padding: 0.75rem;
+    .navLinkContainer a, .dropdownTextContent p, h5 {
         font-size: 1rem;
-    }
-
-    nav img {
-        height: 60px;
     }
 }
 
-@media (max-width: 1570px) {
-    h1 {
-        font-size: 2.5rem;
+@media (max-width: 1600px) {
+    .languageSwitch {
+        margin-inline: 40px;
     }
 
-    h2 {
-        font-size: 2rem;
-    }
-    
-    h3 {
-        font-size: 1.75rem;
-    }
-
-    h4 {
-        font-size: 1.25rem;
-    }
-
-    p {
-        font-size: 1rem;
+    nav {
+        padding-inline: 40px;
     }
 
     .navLinkContainer {
         gap: 0.3rem;
     }
+}
 
-    .navLinkContainer a {
-        padding: 0.5rem;
+@media (max-width: 1570px) {
+    .languageSwitch {
+        margin-inline: 20px;
+    }
+    
+    nav {
+        padding-inline: 20px;
+    }
+    
+    .navLinkContainer a, .dropdownTextContent p, h5 {
         font-size: 0.9rem;
+    }
+
+    .dropdownIcon {
+        font-size: 1.5rem;
+    }
+
+    .langButton {
+        padding: var(--miniSpacer);
+        font-size: 0.8rem;
     }
 
     nav img {
@@ -1187,44 +1192,50 @@ footer a, footer p {
     .linkCardGreen i {
         font-size: 1.5rem;
     }
+
+    .emergencyTitle i {
+        font-size: 1.5rem;
+    }
+
+    .emergencyTitle h4 {
+        font-size: 1.25rem;
+    }
+
+    .emergencyBarInformation p {
+        font-size: 0.9rem;
+    }
     
 }
 
 @media (max-width: 1370px) {
-    h1 {
-        font-size: 2.25rem;
-    }
-    
-    h2 {
-        font-size: 1.75rem;
-    }
-    
-    h3 {
-        font-size: 1.5rem;
-    }
-    
-    h4 {
-        font-size: 1rem;
-    }
-    
-    p {
-        font-size: 0.8rem;
-    }
-
-    nav {
-        padding: 0 2rem;
+    .langButton {
+        padding: var(--tinySpacer);
+        font-size: 0.6rem;
     }
 
     .navLinkContainer {
-        gap: 0.1rem;
+        gap: 0.2rem;
     }
 
-    .navLinkContainer a {
-        padding: 0.4rem;
+    .navLinkContainer a, .dropdownTextContent p, h5 {
+        font-size: 0.8rem;
     }
+
+    .landingPageHeroContent {
+        padding-inline: var(--mediumSpacer);
+    }
+
+    .cardSection {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .imgCardSection {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
 }
 
-@media (max-width: 1225px) {
+@media (max-width: 1250px) {
     main {
         padding-inline: 2rem;
     }
@@ -1234,16 +1245,34 @@ footer a, footer p {
     }
     
     .navLinkContainer a {
-        padding: 0.1rem;
+        padding: 0.2rem;
+    }
+
+    .navLinkContainer a.active::after{
+        bottom: 0;
+        left: 0;
+        width: 100%;
+    }
+
+    .landingPageHeroContent {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .welcome, .genrelInfoCard {
+        grid-column: 1 / -1;
+    }
+
+    .landingPageHeroContent {
+        padding-inline: var(--largeSpacer);
+    }
+
+    .scrollDown a {
+        display: none;
     }
 }
 
 @media (max-width: 1150px) {
     /* Navigation */
-    nav {
-        padding: 0 2rem;
-    }
-
     .burgerButton {
         display: block;
         z-index: 1000;
@@ -1285,27 +1314,41 @@ footer a, footer p {
         flex-direction: column;
         background: transparent;
         box-shadow: none;
-        padding: 0 0 0 1rem;
-        margin-bottom: 1rem;
+        padding: 0;
     }
 
     .dropdown:hover .dropdownContent, .dropdown:focus-within .dropdownContent {
         display: flex;
     }
 
-    .dropdownContent a {
-        background: var(--lightBlue);
-        color: black;
-        margin-block: 0.5rem;
+    .dropdownContent {
+        background: var(--primaryBlue);
+        padding: var(--miniSpacer);
+        border-radius: var(--smallBorderRadius);
+        gap: 1px;
     }
 
-    .cardSection {
-        grid-template-columns: repeat(2, 1fr);
+    .dropdownContent a {
+        margin-block: 0.5rem;
+        border: 2px solid white;
+        padding: var(--miniSpacer);
     }
-    
-    .imgCardSection {
-        grid-template-columns: repeat(2, 1fr);
+
+    .dropdownContent a:focus-within {
+        background: white;
+        color: var(--primaryBlue);
     }
+
+    .dropdownContent a.active {
+        background: white;
+        color: var(--primaryBlue);
+        font-weight: bold;
+    }
+
+    .emergencyBarContent {
+        gap: 0.5rem;
+    }
+
     
     .sectionWithCardsAndPhotos {
         grid-template-columns: 1fr;
@@ -1325,6 +1368,26 @@ footer a, footer p {
 }
 
 @media (max-width: 992px) {
+    h1 {
+        font-size: 2.75rem;
+    }
+    
+    h2 {
+        font-size: 2.15rem;
+    }
+    
+    h3 {
+        font-size: 1.75rem;
+    }
+    
+    h4 {
+        font-size: 1.35rem;
+    }
+    
+    p {
+        font-size: 1.15rem;
+    }
+
     .roof {
         height: 7.5rem;
     }
@@ -1343,6 +1406,24 @@ footer a, footer p {
         font-size: 1.2rem;
     }
 
+    .emergencyTitle i {
+        font-size: 1.2rem;
+    }
+
+    .emergencyTitle h4 {
+        font-size: 1rem;
+    }
+
+    .emergencyBarInformation p {
+        font-size: 0.7rem;
+    }
+
+    .sectionTitel {
+        flex-direction: column;
+        gap: var(--tinySpacer);
+        align-items: start;
+    }
+
     .cardSection, .imgCardSection, .footerContentColumns {
         grid-template-columns: 1fr;
     }
@@ -1353,6 +1434,34 @@ footer a, footer p {
 }
 
 @media (max-width: 768px) {
+    h1 {
+        font-size: 2.25rem;
+    }
+    
+    h2 {
+        font-size: 2rem;
+    }
+    
+    h3 {
+        font-size: 1.5rem;
+    }
+    
+    h4 {
+        font-size: 1.25rem;
+    }
+    
+    p {
+        font-size: 1rem;
+    }
+
+    .sectionTitel, .cardSection, .imgCardSection, .languageSwitch {
+        margin: 10px;
+    }
+
+    .landingPageHeroContent {
+        padding-inline: var(--miniSpacer);
+    }
+
     .roof {
         height: 5rem;
     }
