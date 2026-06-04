@@ -314,6 +314,18 @@ nav img {
     grid-column: 8 / 13;
 }
 
+.genrelInfoCard h3 {
+    font-size: 1.5rem;
+}
+
+.genrelInfoCard p {
+    font-size: 1rem;
+}
+
+.genrelInfoCard .pSmall {
+    font-size: 0.8rem;
+}
+
 .genrelInfoCardContent {
     border: 2px solid var(--primaryBlue);
     padding: var(--smallSpacer);
@@ -1213,6 +1225,11 @@ footer a, footer p {
     .emergencyBarInformation p {
         font-size: 0.9rem;
     }
+
+    .linksNav {
+        display: grid;
+        max-width: 200px;
+    }
     
 }
 
@@ -1245,6 +1262,10 @@ footer a, footer p {
 
     .fullWidthBlueSectionFlex {
         flex-direction: column;
+    }
+
+    .sectionWithCardsAndPhotosSidebar .cardSection {
+        grid-template-columns: 1fr;
     }
 
 }
@@ -1372,7 +1393,7 @@ footer a, footer p {
     }
     
     .sectionWithCardsAndPhotosContent, .sectionWithCardsAndPhotosSidebar {
-        grid-column: auto;
+        grid-column: 1 / -1;
     }
     
     .footerContentColumns {
@@ -1402,6 +1423,10 @@ footer a, footer p {
     }
     
     p {
+        font-size: 1rem;
+    }
+
+    .sectionWithCardsAndPhotos li {
         font-size: 1rem;
     }
 
@@ -1448,6 +1473,18 @@ footer a, footer p {
     .linkCardImg {
         grid-template-columns: 1fr;
     }
+
+    .helpToolsMargin {
+        margin-left: 100px;
+    }
+
+    .fullWidthBlueSection {
+        padding: var(--smallSpacer);
+    }
+
+    .fullWidthBlueSection i {
+        font-size: 5rem;
+    }
 }
 
 @media (max-width: 768px) {
@@ -1466,8 +1503,12 @@ footer a, footer p {
     h4 {
         font-size: 1rem;
     }
-    
+
     p {
+        font-size: 0.8rem;
+    }
+
+    .sectionWithCardsAndPhotos li {
         font-size: 0.8rem;
     }
 
@@ -1504,7 +1545,6 @@ footer a, footer p {
     /*links nav*/
     .linksNav {
         margin: var(--smallSpacer) 0 var(--largeSpacer) 0;
-        display: flex;
     }
 
     .navBtn {
@@ -1592,5 +1632,17 @@ footer a, footer p {
     .btnTool img {
         height: 1rem;
         width: auto;
+    }
+
+    .sectionTitel h1, .h2Margin, .helpTools {
+        margin-left: 0;
+    }
+
+    .sectionWithCardsAndPhotos {
+        margin-inline: 0;
+    }
+
+    .fullWidthBlueSection {
+        padding: var(--tinySpacer);
     }
 }
