@@ -265,3 +265,9 @@ function hideModal() {
 
 // Og når så der klikkes på elementet som er gemt i variablen houseModalClose skal den køre hideModal.
 houseModalClose.addEventListener("click", hideModal);
+
+// NY: indlæser spatialNavigation.js så brugeren kan navigere med piletaster og WASD.
+// NY: logikken ligger i spatialNavigation.js – ingen CSS eller klasser er ændret her.
+const spatialNavigationScript = document.createElement("script");
+spatialNavigationScript.src = "assets/js/spatialNavigation.js";
+document.head.appendChild(spatialNavigationScript);
